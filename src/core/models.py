@@ -1,9 +1,13 @@
-"""Data models for the multi-agent system."""
+"""Data models for the multi-agent system (LangGraph version)."""
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+import operator
+from dataclasses import dataclass
 from enum import StrEnum
+from typing import Annotated
+
+from typing_extensions import TypedDict
 
 
 class AgentDomain(StrEnum):
@@ -13,18 +17,6 @@ class AgentDomain(StrEnum):
     CREDIT_RISK = "credit_risk"
     MARKET_RISK = "market_risk"
     FOOTBALL = "football"
-
-
-@dataclass(frozen=True)
-class RoutingDecision:
-    """Result of the Router: which agents to activate and why."""
-
-    selected_agents: tuple[AgentDomain, ...]
-    reasoning: str
-
-    def __post_init__(self) -> None:
-        if not self.selected_agents:
-            raise ValueError("At least one agent must be selected.")
 
 
 @dataclass(frozen=True)
@@ -41,10 +33,20 @@ class AgentResponse:
             raise ValueError(f"Confidence must be in [0, 1], got {self.confidence}")
 
 
-@dataclass(frozen=True)
-class AggregatedResponse:
-    """Final consolidated answer produced by the Aggregator."""
+# ---------------------------------------------------------------------------
+# LangGraph State
+# ---------------------------------------------------------------------------
 
+
+class GraphState(TypedDict):
+    """Shared state that flows through the LangGraph pipeline.
+
+    Uses ``operator.add`` reducer on ``agent_responses`` so that
+    parallel agent nodes **append** their results instead of overwriting.
+    """
+
+    question: str
+    selected_agents: list[str]
+    routing_reasoning: str
+    agent_responses: Annotated[list[AgentResponse], operator.add]
     final_answer: str
-    agent_responses: tuple[AgentResponse, ...] = ()
-    metadata: dict[str, str] = field(default_factory=dict)

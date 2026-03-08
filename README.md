@@ -1,26 +1,37 @@
-# LLM Hierarchical Multi-Agent System
+# LLM Hierarchical Multi-Agent System (LangGraph)
 
-Sistema multiagente hierárquico profissional em Python, com roteamento inteligente, execução paralela de agentes especializados e agregação de respostas via LLM.
+Sistema multiagente hierárquico profissional em Python usando **LangGraph**, com roteamento inteligente, execução paralela de agentes via **fan-out/fan-in (Send API)**, e agregação de respostas via LLM.
 
 ## Arquitetura
 
 ```
-Pergunta
-   │
-   ▼
- Router  (LLM classifica a pergunta e seleciona agentes)
-   │
-   ▼
- Agentes em paralelo (asyncio.gather)
-   │
-   ├── finance        → duration, valor presente, VPL, TIR
-   ├── credit_risk    → PD, LGD, AUC-ROC, Basileia
-   ├── market_risk    → VaR, volatilidade, GARCH, derivativos
-   └── football       → Brasileirão, clubes, história
-   │
-   ▼
- Aggregator  (LLM consolida as respostas em uma resposta final)
+                         START
+                           │
+                           ▼
+                        router          (LLM classifica → conditional_edges)
+                           │
+                    ▼ Send() fan-out ▼
+          ┌────────┬────────┬────────┬────────┐
+          │finance │credit  │market  │football│    (nodes paralelos)
+          │        │_risk   │_risk   │        │
+          └────────┴────────┴────────┴────────┘
+                    │ fan-in (operator.add) │
+                           ▼
+                      aggregator        (LLM consolida respostas)
+                           │
+                           ▼
+                          END
 ```
+
+### Conceitos LangGraph utilizados
+
+| Conceito | Onde |
+|---|---|
+| **StateGraph** | `src/core/graph.py` — define o grafo de estados |
+| **TypedDict State** | `GraphState` em `src/core/models.py` — state compartilhado |
+| **Reducer (`operator.add`)** | `agent_responses` — permite fan-in sem sobrescrever |
+| **Conditional Edges + `Send()`** | `_route_to_agents()` — fan-out dinâmico para agentes |
+| **Nodes** | Funções puras em `src/core/nodes.py` |
 
 ## Estrutura do Projeto
 
@@ -49,18 +60,10 @@ llm-multiagent-system/
 └── src/
     ├── config.py                    # Settings via env vars
     ├── core/
-    │   ├── models.py                # Data models (AgentResponse, RoutingDecision, etc.)
-    │   ├── base_agent.py            # Abstract base agent (template method pattern)
-    │   ├── llm_client.py            # Async OpenAI wrapper
-    │   ├── knowledge_loader.py      # Load .txt knowledge files
-    │   ├── router.py                # Question classifier / dispatcher
-    │   ├── aggregator.py            # Merge multiple agent responses
-    │   └── orchestrator.py          # End-to-end pipeline controller
-    ├── agents/
-    │   ├── finance_agent.py
-    │   ├── credit_risk_agent.py
-    │   ├── market_risk_agent.py
-    │   └── football_agent.py
+    │   ├── models.py                # GraphState (TypedDict) + AgentResponse + AgentDomain
+    │   ├── nodes.py                 # Node functions: router, agents, aggregator
+    │   ├── graph.py                 # StateGraph definition + compile
+    │   └── knowledge_loader.py      # Load .txt knowledge files
     └── utils/
         └── logging_setup.py
 ```
@@ -99,7 +102,7 @@ python main.py "Explique PD e LGD no contexto de Basileia III"
 
 ### Perguntas multi-domínio
 
-O Router identifica automaticamente quando uma pergunta abrange múltiplos domínios e aciona os agentes relevantes em paralelo:
+O Router identifica automaticamente quando uma pergunta abrange múltiplos domínios e aciona os agentes relevantes em paralelo via `Send()`:
 
 ```bash
 python main.py "Compare o risco de crédito com risco de mercado em termos de métricas e modelos"
@@ -119,12 +122,13 @@ Todas as configurações via variáveis de ambiente (ou `.env`):
 | `LLM_KNOWLEDGE_DIR` | `./knowledge` | Diretório da base de conhecimento |
 | `LLM_LOG_LEVEL` | `INFO` | Nível de log (DEBUG, INFO, WARNING, ERROR) |
 
-## Design Patterns
+## Design — LangGraph
 
-- **Template Method**: `BaseAgent` define o pipeline (build prompt → call LLM → parse); subclasses customizam os prompts.
-- **Strategy**: Cada agente é uma estratégia diferente de resposta para seu domínio.
-- **Facade**: `Orchestrator` expõe uma interface simples (`ask()`) que encapsula toda a complexidade.
-- **Async Parallelism**: Agentes executam em paralelo via `asyncio.gather` para performance.
+- **StateGraph**: Grafo explícito com nodes e edges tipados.
+- **GraphState (TypedDict)**: State compartilhado que flui por todo o pipeline, com `operator.add` reducer para fan-in.
+- **Send() API**: Fan-out dinâmico — o Router decide em runtime quantos e quais agentes acionar.
+- **Conditional Edges**: `add_conditional_edges("router", _route_to_agents)` despacha para os agentes selecionados.
+- **Fan-in nativo**: Múltiplos agentes convergem para o Aggregator; `operator.add` no campo `agent_responses` garante que resultados paralelos sejam acumulados sem sobrescrever.
 
 ## Extensão
 
@@ -132,6 +136,6 @@ Para adicionar um novo domínio:
 
 1. Crie uma pasta em `knowledge/novo_dominio/` com arquivos `.txt`.
 2. Adicione o domínio em `AgentDomain` (`src/core/models.py`).
-3. Crie um novo agente em `src/agents/novo_dominio_agent.py` herdando de `BaseAgent`.
-4. Registre o agente em `_AGENT_CLASSES` no `orchestrator.py`.
-5. Adicione aliases no `_DOMAIN_ALIASES` do `router.py`.
+3. Adicione uma nova função `novo_dominio_node()` em `src/core/nodes.py`.
+4. Registre o node e edges em `src/core/graph.py`.
+5. Adicione aliases no `_DOMAIN_ALIASES` e `_DOMAIN_FOLDER` em `nodes.py`.

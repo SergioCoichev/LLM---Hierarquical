@@ -1,13 +1,15 @@
-"""Core module: base types, models, and abstractions."""
+"""Core module: LangGraph-based multi-agent pipeline."""
 
-from src.core.base_agent import BaseAgent
+from src.core.graph import build_graph
 from src.core.knowledge_loader import KnowledgeLoader
-from src.core.models import AgentResponse, AggregatedResponse, RoutingDecision
+from src.core.models import AgentDomain, AgentResponse, GraphState
+from src.core.nodes import init_nodes
 
 __all__ = [
+    "AgentDomain",
     "AgentResponse",
-    "AggregatedResponse",
-    "RoutingDecision",
-    "BaseAgent",
+    "GraphState",
     "KnowledgeLoader",
+    "build_graph",
+    "init_nodes",
 ]
