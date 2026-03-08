@@ -1,0 +1,48 @@
+# Valor Presente (Present Value)
+
+## Definição
+O Valor Presente (VP) é o valor atual de um fluxo de caixa futuro, descontado a uma taxa de juros apropriada. Baseia-se no princípio do valor do dinheiro no tempo: um real hoje vale mais do que um real no futuro.
+
+## Fórmulas Fundamentais
+
+### Valor Presente de um Fluxo Único
+VP = FV / (1 + r)^n
+- FV = valor futuro
+- r = taxa de desconto por período
+- n = número de períodos
+
+### Valor Presente de uma Anuidade (pagamentos iguais)
+VP = PMT × [(1 - (1 + r)^(-n)) / r]
+- PMT = pagamento periódico
+
+### Valor Presente de uma Perpetuidade
+VP = PMT / r
+
+### Valor Presente de uma Perpetuidade Crescente
+VP = PMT / (r - g)
+- g = taxa de crescimento (g < r)
+
+## Valor Presente Líquido (VPL / NPV)
+VPL = Σ [CFt / (1 + r)^t] - Investimento Inicial
+- Critério de decisão: VPL > 0 → projeto viável
+- VPL = 0 → indiferente (taxa de retorno = custo de capital)
+- VPL < 0 → projeto não viável
+
+## Taxa Interna de Retorno (TIR / IRR)
+- É a taxa de desconto que torna o VPL igual a zero.
+- Critério: TIR > custo de capital → aceitar projeto.
+
+## Taxas de Desconto
+- **Taxa livre de risco (Rf)**: Geralmente baseada em títulos do governo (ex: Selic, Treasury).
+- **WACC**: Custo médio ponderado de capital, usado para avaliar projetos corporativos.
+- **CAPM**: Re = Rf + β × (Rm - Rf), para determinar o custo do equity.
+
+## Aplicações Práticas
+- **Avaliação de empresas (DCF)**: Projetar fluxos de caixa e descontar a valor presente.
+- **Avaliação de títulos**: Preço de um bond = VP de todos os cupons + VP do valor de face.
+- **Decisões de investimento**: Comparar VPL de projetos mutuamente exclusivos.
+- **Leasing vs compra**: Comparar VP dos custos de cada alternativa.
+
+## Exemplo
+Se você espera receber R$ 10.000 em 3 anos e a taxa de desconto é 10% ao ano:
+VP = 10.000 / (1,10)^3 = 10.000 / 1,331 = R$ 7.513,15

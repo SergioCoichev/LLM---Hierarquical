@@ -1,0 +1,51 @@
+# LGD - Loss Given Default (Perda Dado o Default)
+
+## Definição
+A LGD (Loss Given Default) representa a proporção da exposição que é efetivamente perdida quando um devedor entra em default. É expressa como percentual da EAD (Exposure at Default). A taxa de recuperação (Recovery Rate) é o complemento: RR = 1 - LGD.
+
+## Fórmula
+LGD = 1 - Recovery Rate
+LGD = (EAD - Valor Recuperado) / EAD
+
+## Métodos de Estimação
+
+### Workout LGD
+- Baseado nos fluxos de caixa de recuperação após o default.
+- LGD = 1 - [Σ Recuperações / (1 + r)^t] / EAD
+- Considera custos de recuperação (legais, administrativos).
+- Desconta fluxos de recuperação ao custo de oportunidade.
+
+### Market LGD
+- Baseado nos preços de mercado de dívidas inadimplentes (distressed debt).
+- LGD = 1 - (Preço pós-default / Preço pré-default)
+
+### Implied Market LGD
+- Derivado de spreads de crédito de títulos negociados.
+- Spread ≈ PD × LGD (simplificação).
+
+## Fatores que Influenciam a LGD
+- **Senioridade da dívida**: Dívida sênior secured tem LGD menor (~35-45%) vs subordinada (~60-80%).
+- **Garantias (colateral)**: Imóveis, equipamentos, recebíveis reduzem LGD.
+- **Setor econômico**: Setores com ativos tangíveis (utilities) tendem a ter LGD menor.
+- **Ciclo econômico**: LGD tende a ser maior em recessões (Downturn LGD).
+- **Jurisdição legal**: Eficiência do sistema judiciário para recuperação.
+- **Tempo de recuperação**: Quanto maior o tempo, maior a LGD (desconto dos fluxos).
+
+## Basileia II/III
+- **IRB Foundation**: LGD prescrita pelo regulador (45% para sênior unsecured, 75% para subordinada).
+- **IRB Advanced**: Banco estima LGD com base em dados internos.
+- **Downturn LGD**: Regulador exige estimativa de LGD em condições adversas.
+
+## LGD para Diferentes Tipos de Exposição
+| Tipo de Exposição | LGD Típica |
+|---|---|
+| Sênior Secured | 25-35% |
+| Sênior Unsecured | 40-50% |
+| Subordinada | 60-80% |
+| Hipotecária Residencial | 10-25% |
+| Cartão de Crédito | 70-90% |
+
+## Exemplo
+Se um empréstimo de R$ 1.000.000 entra em default e o banco recupera R$ 600.000 (líquido de custos):
+LGD = (1.000.000 - 600.000) / 1.000.000 = 40%
+Perda efetiva = R$ 400.000

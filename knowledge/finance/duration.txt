@@ -1,0 +1,41 @@
+# Duration (Finanças)
+
+## Definição
+Duration (ou duração) é uma medida de sensibilidade do preço de um título de renda fixa a variações nas taxas de juros. Expressa em anos, representa o tempo médio ponderado dos fluxos de caixa de um título.
+
+## Tipos de Duration
+
+### Macaulay Duration
+- Média ponderada dos prazos dos fluxos de caixa, onde os pesos são os valores presentes de cada fluxo.
+- Fórmula: D = Σ [t × PV(CFt)] / P
+  - t = período do fluxo de caixa
+  - PV(CFt) = valor presente do fluxo de caixa no período t
+  - P = preço do título (soma dos valores presentes)
+
+### Modified Duration
+- Mede a variação percentual no preço do título para uma variação de 1% na taxa de juros.
+- Fórmula: D_mod = D_macaulay / (1 + y/n)
+  - y = yield to maturity
+  - n = número de pagamentos por ano
+
+### Effective Duration
+- Utilizada para títulos com opções embutidas (callable, putable).
+- Fórmula: D_eff = (P(-Δy) - P(+Δy)) / (2 × P0 × Δy)
+
+## Propriedades
+- Títulos com cupom zero têm duration igual ao seu prazo de vencimento.
+- Quanto maior o cupom, menor a duration.
+- Quanto maior o yield, menor a duration.
+- Quanto maior o prazo, maior a duration (em geral).
+
+## Aplicações Práticas
+- **Imunização de carteiras**: Casar a duration dos ativos com a dos passivos.
+- **Gestão de risco de taxa de juros**: Estimar perdas potenciais dado um cenário de variação de taxas.
+- **Duration de carteira**: Média ponderada das durations dos títulos individuais.
+
+## Convexidade
+- Duration é uma aproximação linear; convexidade captura o efeito de segunda ordem.
+- ΔP/P ≈ -D_mod × Δy + (1/2) × Convexidade × (Δy)²
+
+## Exemplo
+Um título com duration modificada de 5 anos perderá aproximadamente 5% de seu valor se as taxas de juros subirem 1%.
