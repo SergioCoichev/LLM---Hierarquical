@@ -1,0 +1,58 @@
+# Brasileirão - Campeonato Brasileiro de Futebol Série A
+
+## Formato
+O Campeonato Brasileiro Série A é a principal competição de futebol do Brasil. Desde 2003, é disputado no formato de pontos corridos (todos contra todos, turno e returno).
+
+### Estrutura
+- **Participantes**: 20 clubes
+- **Total de rodadas**: 38 (19 no turno + 19 no returno)
+- **Total de jogos**: 380 por temporada
+- **Pontuação**: Vitória = 3 pontos, Empate = 1 ponto, Derrota = 0 pontos
+- **Critérios de desempate**: 1) Vitórias, 2) Saldo de gols, 3) Gols marcados, 4) Confronto direto, 5) Cartões vermelhos, 6) Cartões amarelos, 7) Sorteio.
+
+### Rebaixamento e Acesso
+- Os 4 últimos colocados são rebaixados para a Série B.
+- Os 4 primeiros da Série B sobem para a Série A.
+
+### Vagas para Competições Internacionais
+- **Libertadores da América**: Geralmente os 4-6 primeiros + campeão da Copa do Brasil.
+- **Copa Sul-Americana**: Clubes entre 5º-12º lugar aproximadamente.
+
+## Maiores Campeões (até 2025)
+| Clube | Títulos | Anos |
+|---|---|---|
+| Palmeiras | 12 | 1960, 1967, 1967*, 1969, 1972, 1973, 1993, 1994, 2016, 2018, 2022, 2023 |
+| Santos | 8 | 1961, 1962, 1963, 1964, 1965, 1968, 2002, 2004 |
+| Flamengo | 8 | 1980, 1982, 1983, 1987*, 1992, 2009, 2019, 2020 |
+| Corinthians | 7 | 1990, 1998, 1999, 2005, 2011, 2015, 2017 |
+| São Paulo | 6 | 1977, 1986, 1991, 2006, 2007, 2008 |
+| Cruzeiro | 4 | 1966, 2003, 2013, 2014 |
+| Vasco | 4 | 1974, 1989, 1997, 2000 |
+| Fluminense | 4 | 1970, 1984, 2010, 2012 |
+| Internacional | 3 | 1975, 1976, 1979 |
+| Grêmio | 2 | 1981, 1996 |
+| Botafogo | 2 | 1968*, 1995 |
+| Atlético-MG | 2 | 1971, 2021 |
+| Bahia | 2 | 1959, 1988 |
+
+*Nota: Alguns títulos são unificados pela CBF e podem ter controvérsias históricas.
+
+## Recordes
+- **Maior pontuação**: Flamengo em 2019 com 90 pontos.
+- **Maior artilheiro em uma edição**: Washington (Athletico-PR) com 34 gols em 2004.
+- **Maior invencibilidade**: Diversas sequências acima de 20 jogos.
+- **Maior público**: Jogos no Maracanã com 100.000+ (época pré-modernização).
+
+## Estrutura do Calendário
+- O Brasileirão ocorre entre abril e dezembro, em paralelo com Copa do Brasil, Libertadores e outros torneios estaduais.
+- Clubes frequentemente enfrentam congestionamento de jogos.
+
+## Evolução Histórica
+- **1959-1970**: Taça Brasil (mata-mata entre campeões estaduais).
+- **1971-2002**: Diversos formatos (Robertão, Copa dos Campeões, etc.).
+- **2003-presente**: Pontos corridos, formato estável e mais justo.
+
+## Impacto Econômico
+- Direitos de TV representam a maior receita dos clubes.
+- SAF (Sociedade Anônima do Futebol) tem transformado a gestão dos clubes desde 2021.
+- Crescente profissionalização e investimento estrangeiro.

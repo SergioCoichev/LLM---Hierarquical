@@ -1,0 +1,66 @@
+# VaR - Value at Risk (Valor em Risco)
+
+## Definição
+O VaR (Value at Risk) é uma medida estatística que quantifica a perda máxima esperada de uma carteira de investimentos em um horizonte de tempo e nível de confiança específicos, sob condições normais de mercado.
+
+Exemplo: "VaR de 1 dia a 99% de R$ 1 milhão" significa que há 1% de chance de perder mais de R$ 1 milhão em um dia.
+
+## Parâmetros do VaR
+- **Nível de confiança**: Geralmente 95% ou 99%.
+- **Horizonte de tempo**: 1 dia (trading), 10 dias (regulatório Basileia), 1 mês, etc.
+- **Moeda base**: Para consolidação de posições multi-moeda.
+
+## Métodos de Cálculo
+
+### Paramétrico (Delta-Normal / Variância-Covariância)
+- Assume distribuição normal dos retornos.
+- VaR = |μ - z_α × σ| × Valor da Carteira
+  - μ = retorno médio (geralmente assumido = 0 para curto prazo)
+  - z_α = quantil da normal (1,645 para 95%; 2,326 para 99%)
+  - σ = volatilidade (desvio-padrão dos retornos)
+- Para carteira: VaR = z_α × √(w'Σw) × Valor
+  - w = vetor de pesos
+  - Σ = matriz de covariância
+
+### Simulação Histórica
+- Utiliza retornos históricos reais para simular cenários.
+- Não assume distribuição específica.
+- VaR = percentil (1-α) da distribuição de P&L histórico.
+- Vantagem: captura caudas pesadas e não-linearidades.
+- Desvantagem: limitado pela janela histórica disponível.
+
+### Simulação de Monte Carlo
+- Gera cenários aleatórios baseados em modelos estatísticos.
+- Permite modelar distribuições complexas e não-linearidades.
+- Flexível para derivativos e posições com opcionalidade.
+- Computacionalmente intensivo.
+
+## Conversão de Horizonte Temporal
+VaR(T dias) = VaR(1 dia) × √T  (sob hipótese de retornos i.i.d.)
+
+## Limitações do VaR
+- **Não é sub-aditivo**: VaR(A+B) pode ser > VaR(A) + VaR(B).
+- **Não mede a cauda**: Não informa a magnitude das perdas além do VaR.
+- **Assume condições normais**: Pode subestimar riscos em crises.
+- **Dependência do modelo**: Resultados variam conforme o método escolhido.
+
+## Expected Shortfall (CVaR / ES)
+- Alternativa ao VaR que mede a perda média nos cenários além do VaR.
+- ES = E[Perda | Perda > VaR]
+- É sub-aditivo (coerente como medida de risco).
+- Adotado por Basileia III como métrica principal (FRTB).
+
+## Basileia III / FRTB
+- Substituição do VaR pelo Expected Shortfall (ES) a 97,5%.
+- Horizonte de 10 dias com ajustes por liquidez.
+- Backtesting obrigatório com penalizações por exceções.
+
+## Backtesting do VaR
+- Comparar exceções reais (perdas > VaR) com o nível de confiança.
+- Teste de Kupiec: Verifica se a frequência de exceções é consistente.
+- Zonas de Basileia: Verde (0-4 exceções/250 dias), Amarela (5-9), Vermelha (10+).
+
+## Exemplo
+Carteira de R$ 10.000.000, volatilidade diária de 2%, VaR 1 dia 99%:
+VaR = 2,326 × 0,02 × 10.000.000 = R$ 465.200
+Interpretação: Há 99% de confiança de que a perda não excederá R$ 465.200 em um dia.

@@ -1,0 +1,62 @@
+# Volatilidade (Volatility)
+
+## Definição
+Volatilidade é a medida da dispersão dos retornos de um ativo financeiro ao longo do tempo. É o indicador fundamental de risco de mercado, geralmente expressa como o desvio-padrão anualizado dos retornos logarítmicos.
+
+## Tipos de Volatilidade
+
+### Volatilidade Histórica (Realizada)
+- Calculada a partir dos retornos passados.
+- σ = √[(1/n) × Σ(ri - r̄)²] (populacional) ou com n-1 (amostral)
+- Retornos logarítmicos: ri = ln(Pi/Pi-1)
+- Anualização: σ_anual = σ_diária × √252 (dias úteis)
+
+### Volatilidade Implícita
+- Extraída dos preços de opções via modelo de Black-Scholes ou similares.
+- Reflete a expectativa do mercado sobre volatilidade futura.
+- **Volatility Smile/Skew**: Volatilidade implícita varia com o strike e vencimento.
+- **VIX**: Índice de volatilidade implícita do S&P 500 (CBOE).
+
+### Volatilidade Estocástica
+- Modelos onde a volatilidade é ela própria um processo aleatório.
+- **Modelo de Heston**: dσ² = κ(θ - σ²)dt + ξσ dW
+- **SABR**: Utilizado em mercados de taxas de juros.
+
+## Modelos de Volatilidade
+
+### EWMA (Exponentially Weighted Moving Average)
+- σ²_t = λ × σ²_(t-1) + (1-λ) × r²_(t-1)
+- λ (fator de decaimento) típico: 0,94 (RiskMetrics)
+- Dá mais peso a observações recentes.
+
+### GARCH(1,1) - Generalized Autoregressive Conditional Heteroskedasticity
+- σ²_t = ω + α × r²_(t-1) + β × σ²_(t-1)
+- Condições de estacionaridade: α + β < 1
+- Volatilidade de longo prazo: σ²_LP = ω / (1 - α - β)
+- Captura clustering de volatilidade (períodos de alta/baixa volatilidade agrupados).
+
+### GARCH Assimétrico
+- **GJR-GARCH**: Captura efeito alavancagem (quedas geram mais volatilidade que altas).
+- **EGARCH**: Modelo em log, sem restrição de positividade nos parâmetros.
+
+## Superfície de Volatilidade
+- Mapa tridimensional: volatilidade implícita × strike × vencimento.
+- Fundamental para precificação de opções exóticas.
+- Interpolação: SVI (Stochastic Volatility Inspired), SABR.
+
+## Propriedades da Volatilidade
+- **Clustering**: Períodos de alta volatilidade são seguidos por alta volatilidade.
+- **Mean Reversion**: Volatilidade tende a retornar à média de longo prazo.
+- **Efeito Alavancagem**: Correlação negativa entre retornos e volatilidade em ações.
+- **Caudas Pesadas**: Retornos financeiros têm curtose > 3 (leptocúrticos).
+
+## Aplicações
+- **Gestão de risco**: Cálculo de VaR, stress testing.
+- **Precificação de derivativos**: Black-Scholes, modelos de volatilidade local/estocástica.
+- **Asset allocation**: Volatilidade como input para otimização de Markowitz.
+- **Trading**: Estratégias de volatilidade (straddle, strangle, variance swaps).
+
+## Exemplo
+Ação com retornos diários de desvio-padrão 1,5%:
+Volatilidade anualizada = 1,5% × √252 ≈ 23,8%
+Isso significa que, em um ano, espera-se que o retorno do ativo varie dentro de ±23,8% da média com ~68% de probabilidade (1 desvio-padrão).

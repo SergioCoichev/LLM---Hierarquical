@@ -1,0 +1,104 @@
+# Clubes de Futebol Brasileiro
+
+## Os 12 Grandes do Futebol Brasileiro
+
+### Flamengo (RJ)
+- **Fundação**: 1895 (futebol desde 1911)
+- **Estádio**: Maracanã (compartilhado)
+- **Títulos principais**: 8× Brasileirão, 4× Copa do Brasil, 3× Libertadores, 1× Mundial de Clubes
+- **Apelido**: Mengão, Rubro-Negro
+- **Maior torcida do Brasil** (estimativa: ~40 milhões)
+- **Ídolos**: Zico, Júnior, Gabigol, Adriano
+
+### Corinthians (SP)
+- **Fundação**: 1910
+- **Estádio**: Neo Química Arena
+- **Títulos principais**: 7× Brasileirão, 3× Copa do Brasil, 1× Libertadores, 2× Mundial de Clubes
+- **Apelido**: Timão, Alvinegro
+- **Ídolos**: Sócrates, Rivellino, Neto, Tevez
+
+### São Paulo (SP)
+- **Fundação**: 1930
+- **Estádio**: Morumbi (MorumBIS)
+- **Títulos principais**: 6× Brasileirão, 1× Copa do Brasil, 3× Libertadores, 3× Mundial de Clubes
+- **Apelido**: Tricolor Paulista, Soberano
+- **Ídolos**: Rogério Ceni, Raí, Kaká, Telê Santana (técnico)
+
+### Palmeiras (SP)
+- **Fundação**: 1914
+- **Estádio**: Allianz Parque
+- **Títulos principais**: 12× Brasileirão, 4× Copa do Brasil, 3× Libertadores
+- **Apelido**: Verdão, Alviverde
+- **Ídolos**: Ademir da Guia, Marcos, Dudu, Edmundo
+
+### Santos (SP)
+- **Fundação**: 1912
+- **Estádio**: Vila Belmiro
+- **Títulos principais**: 8× Brasileirão, 1× Copa do Brasil, 3× Libertadores, 2× Mundial de Clubes
+- **Apelido**: Peixe, Alvinegro Praiano
+- **Ídolos**: Pelé (maior jogador da história), Neymar, Pepe, Coutinho
+
+### Fluminense (RJ)
+- **Fundação**: 1902
+- **Estádio**: Maracanã (compartilhado)
+- **Títulos principais**: 4× Brasileirão, 1× Copa do Brasil, 1× Libertadores
+- **Apelido**: Tricolor Carioca, Flu
+- **Ídolos**: Fred, Didi, Rivelino (início), Germán Cano
+
+### Vasco da Gama (RJ)
+- **Fundação**: 1898
+- **Estádio**: São Januário
+- **Títulos principais**: 4× Brasileirão, 1× Copa do Brasil, 1× Libertadores
+- **Apelido**: Gigante da Colina, Cruzmaltino
+- **Ídolos**: Roberto Dinamite, Romário, Edmundo, Juninho Pernambucano
+
+### Grêmio (RS)
+- **Fundação**: 1903
+- **Estádio**: Arena do Grêmio
+- **Títulos principais**: 2× Brasileirão, 5× Copa do Brasil, 3× Libertadores, 1× Mundial de Clubes
+- **Apelido**: Tricolor Gaúcho, Imortal
+- **Ídolos**: Renato Portaluppi, Ronaldinho Gaúcho, Felipão (técnico)
+
+### Internacional (RS)
+- **Fundação**: 1909
+- **Estádio**: Beira-Rio
+- **Títulos principais**: 3× Brasileirão, 1× Copa do Brasil, 2× Libertadores, 1× Mundial de Clubes
+- **Apelido**: Colorado
+- **Ídolos**: Falcão, Fernandão, D'Alessandro
+
+### Cruzeiro (MG)
+- **Fundação**: 1921
+- **Estádio**: Mineirão
+- **Títulos principais**: 4× Brasileirão, 6× Copa do Brasil, 2× Libertadores
+- **Apelido**: Raposa, Celeste
+- **Ídolos**: Tostão, Dirceu Lopes, Alex, Ronaldo
+
+### Atlético Mineiro (MG)
+- **Fundação**: 1908
+- **Estádio**: Arena MRV
+- **Títulos principais**: 2× Brasileirão, 2× Copa do Brasil, 1× Libertadores
+- **Apelido**: Galo, Alvinegro
+- **Ídolos**: Reinaldo, Éder, Ronaldinho, Hulk
+
+### Botafogo (RJ)
+- **Fundação**: 1904
+- **Estádio**: Nilton Santos (Engenhão)
+- **Títulos principais**: 2× Brasileirão, 1× Libertadores
+- **Apelido**: Fogão, Estrela Solitária
+- **Ídolos**: Garrincha, Nilton Santos, Jairzinho, Túlio
+
+## Clubes Relevantes Fora dos 12 Grandes
+- **Athletico Paranaense**: 1× Brasileirão, 1× Copa do Brasil, 1× Sul-Americana
+- **Sport**: 1× Brasileirão (1987, contestado)
+- **Bahia**: 2× Brasileirão
+- **Coritiba**: 1× Brasileirão (1985)
+- **Guarani**: 1× Brasileirão (1978)
+- **Fortaleza**: Ascensão meteórica na Série A pós-2018
+- **Cuiabá**: Primeira participação na Série A em 2021
+
+## Sistema de Ligas
+- **Série A**: 20 clubes (elite)
+- **Série B**: 20 clubes
+- **Série C**: 20 clubes
+- **Série D**: 64 clubes
+- Promoção/rebaixamento entre todas as divisões.
