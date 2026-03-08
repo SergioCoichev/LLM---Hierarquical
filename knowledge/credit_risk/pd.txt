@@ -1,0 +1,44 @@
+# PD - Probability of Default (Probabilidade de Inadimplência)
+
+## Definição
+A PD (Probability of Default) é a probabilidade de que um devedor não cumpra suas obrigações de pagamento dentro de um horizonte de tempo específico, geralmente 12 meses. É um dos três pilares do cálculo de perda esperada em risco de crédito.
+
+## Perda Esperada
+EL = PD × LGD × EAD
+- PD = Probabilidade de Default
+- LGD = Loss Given Default (perda dado o default)
+- EAD = Exposure at Default (exposição no momento do default)
+
+## Métodos de Estimação
+
+### Modelos Estatísticos
+- **Regressão Logística**: Modelo mais utilizado. P(default) = 1 / (1 + e^(-z)), onde z = β₀ + β₁x₁ + ... + βₙxₙ
+- **Análise Discriminante**: Modelo de Altman Z-Score para classificação de empresas.
+- **Árvores de Decisão / Random Forest / Gradient Boosting**: Modelos de machine learning cada vez mais utilizados.
+
+### Modelos Estruturais
+- **Modelo de Merton**: Default ocorre quando o valor dos ativos cai abaixo do valor da dívida no vencimento. Utiliza a fórmula de Black-Scholes para calcular a probabilidade.
+- **KMV (Moody's)**: Extensão do modelo de Merton, utiliza a "Distance to Default" (DD).
+
+### Modelos de Forma Reduzida
+- **Modelo de Jarrow-Turnbull**: Default é modelado como um processo de Poisson.
+- Utiliza spreads de crédito do mercado para inferir PDs implícitas.
+
+### Abordagens Baseadas em Ratings
+- Matrizes de migração de crédito (ex: S&P, Moody's, Fitch).
+- PD associada a cada classe de rating.
+
+## Calibração e Validação
+- **Backtesting**: Comparar PDs estimadas com taxas de default realizadas.
+- **Discrimination**: Capacidade do modelo de distinguir bons e maus pagadores (AUC-ROC).
+- **Calibration**: PD estimada deve ser próxima da frequência de default observada.
+
+## Basileia II/III
+- **IRB Foundation**: PD estimada pelo banco; LGD e EAD pelo regulador.
+- **IRB Advanced**: Banco estima PD, LGD e EAD.
+- PD mínima (floor) de 0,03% para exposições corporativas.
+- PD Through-the-Cycle (TTC) vs Point-in-Time (PIT).
+
+## Exemplo
+Se um modelo estima PD = 2% para um cliente com exposição de R$ 100.000 e LGD = 45%:
+Perda Esperada = 0,02 × 0,45 × 100.000 = R$ 900

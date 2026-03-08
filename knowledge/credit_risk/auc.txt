@@ -1,0 +1,55 @@
+# AUC-ROC - Area Under the Receiver Operating Characteristic Curve
+
+## Definição
+A AUC-ROC (Area Under the Curve - Receiver Operating Characteristic) é uma métrica fundamental para avaliar a capacidade discriminatória de modelos de classificação binária, especialmente em risco de crédito. Mede a capacidade do modelo de distinguir entre eventos de default e não-default.
+
+## Curva ROC
+- Eixo Y: Taxa de Verdadeiros Positivos (Sensibilidade/Recall) = TP / (TP + FN)
+- Eixo X: Taxa de Falsos Positivos (1 - Especificidade) = FP / (FP + TN)
+- Cada ponto da curva corresponde a um threshold de classificação diferente.
+
+## Interpretação da AUC
+| AUC | Qualidade do Modelo |
+|---|---|
+| 0.90 - 1.00 | Excelente |
+| 0.80 - 0.90 | Bom |
+| 0.70 - 0.80 | Aceitável |
+| 0.60 - 0.70 | Fraco |
+| 0.50 - 0.60 | Aleatório (sem poder discriminatório) |
+
+## Propriedades Estatísticas
+- AUC = P(score(positivo) > score(negativo)) — probabilidade de que um caso positivo tenha score maior que um negativo.
+- Equivalente à estatística de Wilcoxon-Mann-Whitney.
+- Invariante à proporção de classes (base rate).
+- Invariante a transformações monotônicas do score.
+
+## Métricas Complementares
+
+### Gini Coefficient
+- Gini = 2 × AUC - 1
+- Varia de 0 (aleatório) a 1 (perfeito).
+- Muito utilizado em risco de crédito.
+
+### KS (Kolmogorov-Smirnov)
+- Máxima distância vertical entre as distribuições acumuladas de bons e maus.
+- KS = max|F_bons(s) - F_maus(s)|
+- Indica o ponto de melhor separação.
+
+### Accuracy Ratio (AR)
+- Também conhecido como Gini ou Power Stat.
+- AR = Área entre a curva do modelo e a diagonal / Área entre o modelo perfeito e a diagonal.
+
+## Validação de Modelos de Crédito
+- **Out-of-sample**: Validação em dados não utilizados no treinamento.
+- **Out-of-time**: Validação em períodos temporais distintos.
+- **Estabilidade**: Monitorar AUC ao longo do tempo para detectar degradação do modelo.
+- **Population Stability Index (PSI)**: Mede mudança na distribuição dos scores.
+
+## Limitações da AUC
+- Não considera o custo de diferentes tipos de erro (FP vs FN).
+- Pode ser enganosa com classes muito desbalanceadas.
+- Não mede calibração (apenas ordenação).
+- Alternativas: AUC-PR (Precision-Recall) para dados desbalanceados.
+
+## Exemplo em Risco de Crédito
+Um modelo de PD com AUC = 0.82 e Gini = 0.64 é considerado um modelo bom, capaz de ordenar adequadamente os clientes por nível de risco.
